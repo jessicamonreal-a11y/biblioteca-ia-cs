@@ -772,11 +772,11 @@
         <div class="sidebar-label">Categorias</div>
         <button class="sidebar-item active" onclick="filterPrompts('todos', this)">
           <span class="sidebar-dot"></span> Todos
-          <span class="prompt-count" id="count-todos">5</span>
+          <span class="prompt-count" id="count-todos">6</span>
         </button>
         <button class="sidebar-item" onclick="filterPrompts('relatorios', this)">
           <span class="sidebar-dot"></span> Relatórios
-          <span class="prompt-count" id="count-relatorios">5</span>
+          <span class="prompt-count" id="count-relatorios">6</span>
         </button>
       </div>
 
@@ -941,6 +941,43 @@ Depois do HTML, me manda também o código `.gs` para publicar no Google Apps Sc
           <div class="prompt-text"><a href="https://claude.ai/artifact/57BPpk3FayBxJf167spTnV" target="_blank" rel="noopener noreferrer" style="color:#1a3fcf;font-weight:600;">🔗 Abrir Prompt - Diagnóstico SOW no Claude</a></div>
           <div class="prompt-footer">
             <span class="prompt-tag">Relatórios</span>
+          </div>
+        </div>
+
+        <div class="prompt-card" data-cat="relatorios">
+          <div class="prompt-card-header">
+            <div class="prompt-title">Checkout</div>
+            <div class="prompt-actions">
+              <button class="prompt-btn" title="Copiar" onclick="copyPrompt(this)">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="prompt-text">Quero um dashboard pessoal para comparar o frete da Mandaê com o de transportadoras concorrentes nos sites dos meus clientes. Vou usar sozinho. Monte como um artefato (React + Recharts) que guarde os dados de forma persistente, e depois rode o checkout para mim.
+CLIENTES
+Cadastre estes clientes (nome | produto de referência | link da página do produto):
+[cole aqui, um por linha]
+Se eu não colar nada, me peça a lista antes de começar.
+O QUE O DASHBOARD PRECISA TER
+1. Cadastro: formulário de cliente (nome, produto, link). Lista com opção de editar o link e de marcar como inativo, sem excluir o histórico. Não permitir dois clientes com o mesmo nome.
+2. Lançamento de rodada: data (padrão hoje) e, para cada um dos 6 CEPs, várias linhas de resultado com transportadora (texto livre), preço e prazo em dias úteis. O campo de prazo aceita "5", "5 dias úteis" ou uma data de chegada ("chega sexta 18/12") e converte para dias úteis a partir da data da rodada, ignorando fins de semana e feriados nacionais. Permitir salvar rodada incompleta e completar depois.
+3. Por cliente: gráfico de linha da evolução do preço da Mandaê x concorrentes ao longo das rodadas e gráfico de barras por CEP na rodada mais recente. Indicar quando uma transportadora passou a aparecer ou deixou de aparecer em relação à rodada anterior.
+4. Visão geral: lista de todos os clientes com a data da última rodada, destacando quem está sem rodada há mais de 30 dias.
+5. Nunca excluir rodadas: cada simulação é uma rodada nova, e o histórico fica completo.
+CEPs FIXOS
+05417-001 (SP) · 23545-037 (RJ) · 30672-772 (MG) · 88015-040 (SC) · 81830-190 (PR) · 42708-360 (BA)
+CHECKOUT (use o Claude em Chrome)
+Para cada cliente ativo, abra o link do produto como visitante, sem login. Adicione 1 unidade ao carrinho e, para cada um dos 6 CEPs, informe só o CEP e leia todas as opções de frete. Grave na rodada:
+- Nome da transportadora exatamente como aparece no site, com acentos, pontuação e maiúsculas. Nunca renomeie nem presuma que uma opção sem nome é Mandaê. Se o nome mudar entre rodadas, grave o novo nome.
+- Preço em reais. Frete grátis vale 0.
+- Prazo em dias úteis. Se o site mostrar intervalo, use o maior valor e guarde o texto original. Se mostrar data de chegada, converta. Se mostrar dias corridos, não converta: deixe o prazo em branco e me avise.
+REGRAS
+- Pare antes do pagamento. Nunca preencha dados pessoais, endereço completo, cartão nem login.
+- Se houver captcha, link quebrado, produto indisponível ou CEP sem opções de frete, não invente valores. Grave só o que leu e me conte o que faltou, por cliente e por CEP.
+- Ao terminar, me dê um resumo curto por cliente: CEPs lidos de 6, transportadoras que apareceram ou sumiram e problemas encontrados. Depois me passe o link do dashboard.
+- Nas próximas vezes, abra o dashboard que já existe e lance uma nova rodada, sem recriar nada.</div>
+          <div class="prompt-footer">
+            <span class="prompt-tag">Checkout</span>
           </div>
         </div>
 
