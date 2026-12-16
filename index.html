@@ -601,6 +601,15 @@
 
     <div class="tools-grid" id="grid-ia">
 
+      <a href="https://claude.ai/artifact/Uy8ArK2gdYbABN8LVfurSt" target="_blank" class="tool-card">
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        <div class="tool-icon">🗂️</div>
+        <div class="tool-name">Consulta do Painel do cliente</div>
+        <div class="tool-desc">Consulta do painel do cliente.</div>
+        <span class="tool-tag">Painel</span>
+        <span class="tool-creator">Criado por Karen Oliveira</span>
+      </a>
+
       <a href="https://busca-ae.streamlit.app/" target="_blank" class="tool-card">
         <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
         <div class="tool-icon">🔎</div>
@@ -729,6 +738,7 @@
         <div class="tool-name">Material — Manual do Cliente Mandaê</div>
         <div class="tool-desc">Material com principais temas para clientes recém-chegados.</div>
         <span class="tool-tag">Material</span>
+        <span class="tool-creator">Criado por Jessica Loyola</span>
         <div style="margin-top:12px;">
           <a href="https://drive.google.com/uc?export=download&id=1auA43VbRJTE--X0bOpMoCI1LQZ5c4sdw" target="_blank"
              style="display:inline-flex;align-items:center;gap:6px;background:var(--tag-bg);color:var(--tag-text);border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;">
@@ -772,11 +782,11 @@
         <div class="sidebar-label">Categorias</div>
         <button class="sidebar-item active" onclick="filterPrompts('todos', this)">
           <span class="sidebar-dot"></span> Todos
-          <span class="prompt-count" id="count-todos">6</span>
+          <span class="prompt-count" id="count-todos">7</span>
         </button>
         <button class="sidebar-item" onclick="filterPrompts('relatorios', this)">
           <span class="sidebar-dot"></span> Relatórios
-          <span class="prompt-count" id="count-relatorios">6</span>
+          <span class="prompt-count" id="count-relatorios">7</span>
         </button>
       </div>
 
@@ -981,6 +991,92 @@ REGRAS
           </div>
         </div>
 
+        <div class="prompt-card" data-cat="relatorios">
+          <div class="prompt-card-header">
+            <div class="prompt-title">Para gerar apresentações em HTML</div>
+            <div class="prompt-actions">
+              <button class="prompt-btn" title="Copiar" onclick="copyPrompt(this)">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="prompt-obs">Anexar: conteúdo da apresentação (textos e prints)</div>
+          <div class="prompt-text">Crie uma apresentação em HTML para compartilhar tela, em UM ÚNICO ARQUIVO .html
+(CSS, JS e imagens embutidos; imagens em base64), com o tema: [TEMA].
+
+## Estrutura técnica
+- Palco fixo de 1600×900 px, centralizado e escalado para caber em qualquer tela
+  (transform: translate(-50%,-50%) scale(...)), sem rolagem.
+- Navegação: setas do teclado, espaço, Page Up/Down e clique na tela (direita avança,
+  1/3 esquerdo volta). Tecla F = tela cheia. Tecla R = repetir a animação do slide.
+- Controles discretos no canto inferior direito (aparecem ao passar o mouse):
+  ← · contador "3 / 12" · → · Repetir entrada · Tela cheia.
+- Link direto para um slide via #s3 no endereço.
+- Clicar em links, botões e itens interativos NÃO pode passar o slide
+  (stopPropagation / ignorar cliques em &lt;a&gt; e &lt;button&gt;).
+- Respeitar prefers-reduced-motion (sem animação, tudo visível).
+
+## Identidade visual
+- Fundo de todos os slides: azul-marinho escuro com degradê radial
+  (#1b2c45 → #0d1828 → #070d17).
+- Texto branco (#f7f9fc), texto secundário branco 72% de opacidade,
+  destaque azul-gelo (#a9c6e8), linhas finas em azul-gelo 22%.
+- Alertas e pontos de atenção em laranja (#f26b1d / #ffb07f).
+- Fontes (Google Fonts): títulos em "Archivo" peso 900; textos em "Instrument Sans".
+- Acima de cada título, uma linha pequena em caixa alta, espaçada, azul-gelo
+  (ex.: "SISTEMAS · V3 · PEDIDOS").
+
+## Animações
+- Capa: onda de partículas animada em &lt;canvas&gt; (malha 3D em perspectiva, pontos
+  brilhantes, cristas mais claras), que "sobe" na entrada e fica em movimento contínuo.
+- Títulos: cada letra "nasce" em sequência (sobe, sai do desfoque, com brilho suave).
+- Listas, cards e imagens entram em sequência, deslizando e saindo do desfoque.
+- Cada slide reinicia suas animações quando é aberto.
+
+## Tipos de slide disponíveis (use conforme o conteúdo)
+1. CAPA: linha pequena + título grande em 2 linhas + subtítulo + ondas.
+2. TÍTULO + LISTA: título grande à esquerda, lista de tópicos à direita,
+   com o início de cada item em negrito.
+3. TELA COM MARCADORES: à esquerda (ou em cima) o print/tela; à direita uma
+   legenda numerada. Marcadores numerados (bolinhas) aparecem sobre a imagem.
+   Ao passar o mouse num item da legenda, a área correspondente acende na imagem
+   (e vice-versa). Itens de atenção em laranja com "!".
+4. PASSO A PASSO COM TROCA DE IMAGENS: legenda de passos à esquerda; à direita
+   um quadro com várias imagens sobrepostas. Ao passar o mouse (ou clicar) em cada
+   passo, troca a imagem exibida e mostra uma legenda acima ("Passo 3 · ...").
+   Cada imagem tem seus próprios destaques numerados.
+5. FLUXO: 3 ou 4 passos lado a lado ligados por uma linha que se desenha,
+   cada um com título, frase curta e uma mini tela ilustrativa.
+6. CARDS: grade de 3, 4 ou 6 quadros com ícone/número, título e frase curta.
+   Podem ser links clicáveis.
+7. DESTAQUE / ALERTA: quadro laranja para avisos importantes; quadro com borda
+   azul-gelo à esquerda para notas e dicas.
+8. FOTOS DE PESSOAS: fotos recortadas em retrato (3:4), cantos arredondados,
+   entrando uma após a outra, com nome e cargo embaixo.
+9. ENCERRAMENTO: título grande + ondas.
+
+## Interações extras
+- Botões de link: botão azul-gelo com seta ↗️, abrindo em nova aba.
+- Textos para copiar (CEPs, códigos, chaves): quadro clicável com ícone "Copiar"
+  que copia o valor e mostra "Copiado!" em verde por ~1,5 s.
+
+## Regras de conteúdo
+- Português correto; frases curtas e diretas; ajuste a gramática dos meus textos.
+- Nada pode ficar sobreposto ou cortado: confira se cada slide cabe em 1600×900.
+- Prints: use as imagens que eu enviar; recorte o que eu pedir;
+  [mascarar / não mascarar] dados pessoais.
+
+## Conteúdo
+Slide 1 (capa): [linha pequena] · [título] · [subtítulo]
+Slide 2: [tipo de slide] · [título] · [textos] · [prints anexados] · [links]
+Slide 3: ...
+(continue a lista; se eu enviar prints, diga em qual slide e o que destacar)</div>
+          <div class="prompt-footer">
+            <span class="prompt-tag">Apresentações</span>
+            <span class="prompt-date">Criado por Jessica Loyola</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -1101,6 +1197,15 @@ REGRAS
         <div class="tool-desc">Gravação da sessão de Instância IA do dia 11 de novembro de 2026.</div>
         <span class="tool-tag">Vídeo</span>
         <span class="tool-creator">Tema: Levantamento de volumetria, Diagnóstico SOW e Busca aê (tabelas Black Friday)</span>
+      </a>
+
+      <a href="https://drive.google.com/file/d/1PoBo7mnmubejgnofDF9oWDM0rJIcs8lV/view?usp=sharing" target="_blank" class="tool-card">
+        <svg class="tool-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        <div class="tool-icon">🎥</div>
+        <div class="tool-name">Instância IA — 16/12/2026</div>
+        <div class="tool-desc">Gravação da sessão de Instância IA do dia 16 de dezembro de 2026.</div>
+        <span class="tool-tag">Vídeo</span>
+        <span class="tool-creator">Tema: Ferramenta Consulta do Painel do Cliente, Apresentação em HTML e Checkout</span>
       </a>
 
 
